@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Culture Vulture · Unit 10 Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        /* كحليه خلفية زرقاء داكنة أنيقة */
+        body {
+            background: linear-gradient(145deg, #2c5a7a 0%, #1a3f5c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffffef;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 120, 0.5);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header بدرجات أرضية مع الحفاظ على التصميم */
+        .header {
+            background: linear-gradient(115deg, #1e3a5f 0%, #2b4f6e 40%, #bc5a2c 80%, #e67e22 100%);
+            padding: 18px 20px 20px 20px;
+            text-align: center;
+            border-bottom: 4px solid #ffbf69;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff6e0;
+            text-shadow: 2px 2px 0 #a03e1a;
+        }
+
+        /* ايقونات الهيدر اصغر وملونة احمر، اصفر، برتقالي، بنفسجي */
+        .header-icons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 12px;
+        }
+
+        .header-icons i {
+            font-size: 1.45rem;   /* smaller icons */
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+
+        .header-icons .fa-landmark { color: #e63946; }      /* red */
+        .header-icons .fa-palette { color: #f4d03f; }       /* yellow */
+        .header-icons .fa-mask { color: #f39c12; }          /* orange */
+        .header-icons .fa-theater-masks { color: #b980f0; } /* purple */
+
+        .header p {
+            color: #ffefcf;
+            font-weight: 500;
+            margin-top: 12px;
+            font-size: 0.9rem;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 4px 18px;
+            border-radius: 60px;
+        }
+
+        .settings-bar {
+            background: #eef2f9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #f3bc6e;
+        }
+
+        .settings-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #2c3e4e;
+        }
+
+        .settings-item i {
+            font-size: 1.3rem;
+            color: #c4450c;
+        }
+
+        .settings-item select, .toggle-switch {
+            background: white;
+            border: 1px solid #d98e3a;
+            border-radius: 60px;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+        }
+
+        .toggle-switch input {
+            accent-color: #e67e22;
+            width: 34px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #fcf9f0;
+            border-bottom: 2px solid #ffcf9a;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 14px 0;
+            font-weight: 700;
+            color: #5f4c2b;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff5e6;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab i {
+            margin-right: 6px;
+        }
+        .nav-tab.active {
+            color: #c95a0f;
+            border-bottom: 3px solid #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            background: #fefdf7;
+            padding: 22px 20px 30px;
+            min-height: 550px;
+        }
+
+        .question-counter {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #e0b074;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .difficulty-badge {
+            background: #f1dbc0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            color: #a5581a;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 32px;
+            box-shadow: 0 6px 0 #e0c8a8;
+            border: 1px solid #f2c98b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e2f3a;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .option-btn {
+            background: #f2efe7;
+            border: 2px solid #e1b577;
+            color: #2c3e2f;
+            padding: 14px 6px;
+            border-radius: 60px;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.08s linear;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #bfa06b;
+        }
+        .option-btn.selected {
+            background: #f3b268;
+            border-color: #d35400;
+            color: white;
+            box-shadow: 0 0 0 2px #f7bc6c;
+        }
+
+        .answer-box {
+            background: #fef3e0;
+            border-left: 10px solid #e67e22;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+        .answer-box.correct {
+            border-left-color: #2ecc71;
+            background: #e6f7ec;
+        }
+        .answer-box.wrong {
+            border-left-color: #e74c3c;
+            background: #ffe7e5;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 28px;
+        }
+        .nav-btn {
+            background: #dfc9aa;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #3e2a1b;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #a98154;
+        }
+        .nav-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #a98154;}
+
+        .stats-card {
+            background: #fcf8f0;
+            border-radius: 32px;
+            padding: 28px;
+            border: 1px solid #e2bc84;
+        }
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-bottom: 1px solid #efd5b5;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            margin: 35px 0 15px;
+        }
+        .social-link {
+            font-size: 2rem;
+            color: #b75f2a;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #a57748;
+        }
+        @media (max-width: 560px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .question-text { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <h1><i class="fas fa-feather-alt"></i> Culture Vulture <i class="fas fa-glasses"></i></h1>
+        <div class="header-icons">
+            <i class="fas fa-landmark"></i>
+            <i class="fas fa-palette"></i>
+            <i class="fas fa-mask"></i>
+            <i class="fas fa-theater-masks"></i>
+        </div>
+        <p>Unit 10 · Ancient artefacts, Jordanian embroidery, spoilers & performance</p>
+    </div>
+
+    <div class="settings-bar">
+        <div class="settings-item"><i class="fas fa-list-ol"></i><select id="questionCountSelect"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 questions</option><option value="80">80 questions</option><option value="100" selected>100 questions</option></select></div>
+        <div class="settings-item"><i class="fas fa-hourglass-half"></i><select id="timeLimitSelect"><option value="0">⏳ Unlimited</option><option value="30">30 min</option><option value="60" selected>60 min</option></select></div>
+        <div class="settings-item"><i class="fas fa-chart-line"></i><select id="difficultySelect"><option value="mixed" selected>🌓 Mixed (Easy/Med/Hard)</option><option value="easy">🟢 Easy</option><option value="hard">🔴 Hard</option></select></div>
+        <div class="settings-item"><i class="fas fa-bolt"></i><div class="toggle-switch"><span>Instant</span><input type="checkbox" id="instantAnswerToggle" checked><span>📘</span></div></div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam"><i class="fas fa-pen-alt"></i> Quiz</div>
+        <div class="nav-tab" id="tabStats"><i class="fas fa-chart-simple"></i> Statistics</div>
+        <div class="nav-tab" id="tabSettings"><i class="fas fa-sliders-h"></i> Settings</div>
+    </div>
+
+    <div class="content-panel" id="contentPanel">
+        <div id="examPanel"></div>
+        <div id="statsPanel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // ---------- 100 UNIQUE QUESTIONS: CULTURE VULTURE (Unit 10) ----------
+    // Topics: past modals of speculation, Jordanian embroidery, artefacts, spoilers, reduced clauses, performance vocab, easily confused words, prepositional phrases, etc.
+    const FULL_QUESTION_SET = (function() {
+        const qs = [];
+        function add(q) { qs.push(q); }
+
+        // 1-10: Past modals of speculation (must have, might have, can't have, etc.)
+        add({ text: "The ancient stone spheres of Costa Rica are perfectly round. Some people said aliens made them, but archaeologists say they ______ by the Diquis culture.", options: ["must have been made", "can't have been made", "might be making", "should have made"], answer: "must have been made", level: "medium", explanation: "Strong deduction based on evidence: they were made by local people." });
+        add({ text: "The holes in the ancient bone flute from the podcast ______ man-made because they fit a right-handed musician.", options: ["must have been", "can't have been", "might not have been", "should have been"], answer: "must have been", level: "medium", explanation: "'Must have' expresses logical certainty about the past." });
+        add({ text: "The ivory chess pieces found on the Isle of Lewis belonged to Norway at that time, so the merchant ______ in his own country when he lost them.", options: ["would have been", "couldn't have been", "mustn't have been", "should have been"], answer: "would have been", level: "hard", explanation: "Would have + past participle = logical assumption." });
+        add({ text: "The Petra platform discovered by satellite ______ easy for people to reach because it was high up and far from the city centre.", options: ["can't have been", "must have been", "might have been", "would have been"], answer: "can't have been", level: "medium", explanation: "Negative deduction: impossible to reach easily." });
+        add({ text: "Archaeologists found pots near the Petra platform. They ______ made around 150 BCE.", options: ["would have been", "can't have been", "must have been being", "were to be"], answer: "would have been", level: "hard", explanation: "Assumption based on dating evidence." });
+        add({ text: "The thaob (traditional dress) ______ made from silk and usually black, according to the radio programme.", options: ["is", "must have been", "can be", "might be"], answer: "is", level: "easy", explanation: "Present fact — no speculation needed." });
+        add({ text: "Some people think the Costa Rican spheres ______ used as navigation tools, but no evidence supports that.", options: ["might have been", "must have been", "can't have been", "would have been"], answer: "might have been", level: "medium", explanation: "Possibility, uncertain." });
+        add({ text: "The ancient musician ______ looking at the instrument while playing; the holes align perfectly for a blind player.", options: ["mustn't have been", "can't have been", "might not have been", "would have been"], answer: "can't have been", level: "hard", explanation: "Impossibility: the design suggests eyes weren't needed." });
+        add({ text: "That embroidered pattern ______ expensive because it uses precious stones.", options: ["must have been", "couldn't have been", "should have been", "would have been"], answer: "must have been", level: "easy", explanation: "Logical conclusion: precious stones = expensive." });
+        add({ text: "The Lewis chess pieces ______ candle holders, but experts think they were game pieces.", options: ["might have been", "must have been", "can't have been", "should have been"], answer: "might have been", level: "medium", explanation: "Speculation about alternative use." });
+
+        // 11-20: Jordanian embroidery & traditional clothing
+        add({ text: "What material is the traditional embroidered Jordanian dress (thaob) made from?", options: ["Silk", "Cotton", "Wool", "Linen"], answer: "Silk", level: "easy", explanation: "The thaob is made from silk and is usually black." });
+        add({ text: "Which of these is NOT traditionally used to embroider the thaob?", options: ["Wood", "Cotton threads", "Wool threads", "Precious stones"], answer: "Wood", level: "easy", explanation: "Embroidery uses cotton, wool, sometimes metal or precious stones, not wood." });
+        add({ text: "For how long have people worn the thaob in Jordan?", options: ["About 300 years", "About 3,000 years", "Since 3000 BCE", "About 100 years"], answer: "About 3,000 years", level: "medium", explanation: "The tradition dates back thousands of years." });
+        add({ text: "Today, when do women typically wear the thaob?", options: ["Every day", "For cultural events like weddings", "Only at home", "They don't wear it anymore"], answer: "For cultural events like weddings", level: "easy", explanation: "Now mainly worn for weddings and festivals." });
+        add({ text: "Where can you buy Jordanian embroidery today?", options: ["Online", "Handicraft stalls", "Both online and in stalls", "Only in museums"], answer: "Both online and in stalls", level: "easy", explanation: "Modern embroiders sell through multiple channels." });
+        add({ text: "What are traditional threads coloured with?", options: ["Synthetic paint", "Natural dyes from plants", "Ink", "Chemical colors"], answer: "Natural dyes from plants", level: "medium", explanation: "Historically, natural plant dyes were used." });
+        add({ text: "Which design might appear on the thaob?", options: ["Geometric shapes", "Abstract only", "Cars", "Letters"], answer: "Geometric shapes", level: "easy", explanation: "Decorative designs include plants, geometric shapes, birds." });
+        add({ text: "The patterns and colours of the thaob differ from region to region so people can tell where the wearer ______.", options: ["comes from", "works", "studied", "lives now"], answer: "comes from", level: "medium", explanation: "Regional identity is shown through embroidery." });
+        add({ text: "Modern Jordanian designers want to keep the heritage alive by using embroidery on ______.", options: ["placemats and cushions", "only dresses", "cars", "buildings"], answer: "placemats and cushions", level: "easy", explanation: "They apply traditional designs to modern products." });
+        add({ text: "'Heritage' in the context of embroidery means:", options: ["Traditional beliefs and ideas passed down", "Modern fashion", "Foreign influence", "Industrial production"], answer: "Traditional beliefs and ideas passed down", level: "medium", explanation: "Cultural heritage is preserved through crafts." });
+
+        // 21-30: Spoilers & psychology studies (Unit 10 reading)
+        add({ text: "According to the article on spoilers, what did the first research study find?", options: ["Spoilers actually enhanced enjoyment", "Spoilers ruined stories", "People hated spoilers", "No difference"], answer: "Spoilers actually enhanced enjoyment", level: "medium", explanation: "Participants who read spoilers enjoyed stories more." });
+        add({ text: "The second study stopped participants before finishing the story to measure:", options: ["Engagement even halfway through", "Final reaction only", "Memory", "Writing style"], answer: "Engagement even halfway through", level: "hard", explanation: "Even half-finished, spoiled stories were more engaging." });
+        add({ text: "What personality type tends to avoid spoilers?", options: ["Emotionally involved readers", "Detached readers", "People who don't like reading", "Fast readers"], answer: "Emotionally involved readers", level: "medium", explanation: "Those highly connected to characters avoid spoilers." });
+        add({ text: "The phrase 'in suspense' means:", options: ["Excited anticipation about what will happen", "Feeling bored", "Certainty about ending", "Sadness"], answer: "Excited anticipation about what will happen", level: "easy", explanation: "Suspense keeps you wondering." });
+        add({ text: "Why might people enjoy rereading books?", options: ["To notice more detail", "To find out the ending", "Because they forgot", "It's required"], answer: "To notice more detail", level: "easy", explanation: "Knowing the ending lets you appreciate details." });
+        add({ text: "What does 'take into account' mean?", options: ["Consider or remember when judging", "Ignore", "Write down", "Forget"], answer: "Consider or remember when judging", level: "medium", explanation: "You must take context into account." });
+        add({ text: "In the spoiler article, the phrase 'under the impression' means:", options: ["Believing something without full proof", "Being certain", "Angry", "Confused"], answer: "Believing something without full proof", level: "medium", explanation: "Some people are under the impression spoilers ruin everything." });
+        add({ text: "What does 'on purpose' mean?", options: ["Intentionally", "By accident", "Quickly", "Secretly"], answer: "Intentionally", level: "easy", explanation: "The researcher gave away the ending on purpose." });
+        add({ text: "The expression 'by accident' is opposite to:", options: ["On purpose", "Deliberately", "Intentionally", "All of these"], answer: "All of these", level: "easy", explanation: "By accident = unintentionally." });
+        add({ text: "According to the text, spoilers might make stories more engaging because of ______ with the plot.", options: ["familiarity", "surprise", "confusion", "boredom"], answer: "familiarity", level: "hard", explanation: "Familiarity allows deeper appreciation." });
+
+        // 31-40: Reduced adverbial clauses & participle clauses
+        add({ text: "Combine: 'Because she knew the ending, she enjoyed the film more.' → '______ the ending, she enjoyed the film more.'", options: ["Knowing", "Known", "Having known", "Knew"], answer: "Knowing", level: "medium", explanation: "Present participle for cause." });
+        add({ text: "'After he had won the award, he thanked his family.' → '______ the award, he thanked his family.'", options: ["Having won", "Won", "Winning", "Being won"], answer: "Having won", level: "hard", explanation: "Perfect participle shows earlier action." });
+        add({ text: "Which sentence uses a reduced adverbial clause correctly?", options: ["Walking home, I saw a spoiler.", "While walked home, I saw a spoiler.", "Having seen, I walked.", "To see, I walked."], answer: "Walking home, I saw a spoiler.", level: "medium", explanation: "Present participle = while I was walking." });
+        add({ text: "'Not expecting the twist, the audience gasped.' The full version is:", options: ["Because they did not expect the twist, the audience gasped.", "Although they expected, they gasped.", "After expecting, they gasped.", "Before expecting, they gasped."], answer: "Because they did not expect the twist, the audience gasped.", level: "hard", explanation: "Negative participle clause gives reason." });
+        add({ text: "Combine: 'The actor read the script. He memorised his lines quickly.' → '______ the script, he memorised his lines quickly.'", options: ["Having read", "Reading", "Read", "Being read"], answer: "Having read", level: "medium", explanation: "Perfect participle: first read, then memorised." });
+        add({ text: "'Being the lead actor, she received the most applause.' What is the subject?", options: ["She", "Actor", "Applause", "Lead"], answer: "She", level: "easy", explanation: "Subject same in both clauses: she." });
+        add({ text: "Choose the correct participle clause: '______ that the play was cancelled, they went home.'", options: ["Hearing", "Heard", "Having heard", "Both hearing and having heard"], answer: "Both hearing and having heard", level: "hard", explanation: "Both present and perfect can work, but having heard emphasizes completion." });
+        add({ text: "'Finished the performance, the actor bowed.' Is this correct?", options: ["No, it should be 'Having finished' or 'After finishing'", "Yes, it's perfect", "No, use 'finishing'", "Yes, any form works"], answer: "No, it should be 'Having finished' or 'After finishing'", level: "hard", explanation: "Past participle alone is incorrect; need perfect participle." });
+        add({ text: "Which sentence uses a participle clause to show simultaneous actions?", options: ["Singing loudly, she walked onto the stage.", "Having sung, she left.", "Sung by the choir, the anthem was beautiful.", "To sing, she practiced."], answer: "Singing loudly, she walked onto the stage.", level: "medium", explanation: "Present participle shows two actions at same time." });
+        add({ text: "Rewrite using participle: 'As she was amazed by the embroidery, she bought the dress.' → '______ by the embroidery, she bought the dress.'", options: ["Amazed", "Amazing", "Having amazed", "Being amazed"], answer: "Amazed", level: "medium", explanation: "Past participle for passive meaning." });
+
+        // 41-50: Easily confused words (historic/historical, classic/classical, childlike/childish, etc.)
+        add({ text: "The ______ event changed the country forever. (important in history)", options: ["historic", "historical", "historian", "history"], answer: "historic", level: "easy", explanation: "Historic = significant in history." });
+        add({ text: "She loves reading ______ novels set in ancient Rome.", options: ["historical", "historic", "classic", "classical"], answer: "historical", level: "easy", explanation: "Historical = about past events." });
+        add({ text: "Mozart is a famous ______ composer.", options: ["classical", "classic", "historic", "old"], answer: "classical", level: "medium", explanation: "Classical music from tradition." });
+        add({ text: "That car is a ______ example of 1960s design.", options: ["classic", "classical", "historic", "historical"], answer: "classic", level: "medium", explanation: "Classic = high quality, timeless." });
+        add({ text: "Don't be so ______! Stop complaining about small things.", options: ["childish", "childlike", "young", "innocent"], answer: "childish", level: "easy", explanation: "Childish = immature, negative." });
+        add({ text: "She has a ______ sense of wonder and curiosity.", options: ["childlike", "childish", "aged", "adult"], answer: "childlike", level: "easy", explanation: "Childlike = positive innocence." });
+        add({ text: "The furniture in the palace was very ______, elegant and refined.", options: ["tasteful", "tasty", "delicious", "flavourful"], answer: "tasteful", level: "medium", explanation: "Tasteful = good aesthetic judgement." });
+        add({ text: "This soup is really ______. I love the spices.", options: ["tasty", "tasteful", "flavoured", "artistic"], answer: "tasty", level: "easy", explanation: "Tasty = good flavour." });
+        add({ text: "The internet is an ______ source of information for researchers.", options: ["invaluable", "worthless", "valuable", "priceless"], answer: "invaluable", level: "hard", explanation: "Invaluable = extremely useful." });
+        add({ text: "His old phone is practically ______; nobody would buy it.", options: ["worthless", "invaluable", "precious", "costly"], answer: "worthless", level: "medium", explanation: "Worthless = no value." });
+
+        // 51-60: Theatre, performance, and comedy vocabulary
+        add({ text: "The group of actors in a play is called the ______.", options: ["cast", "crew", "audience", "directors"], answer: "cast", level: "easy", explanation: "Cast = all performers." });
+        add({ text: "A ______ is a long TV series divided into episodes.", options: ["season", "episode", "scene", "sketch"], answer: "season", level: "easy", explanation: "Season = set of episodes." });
+        add({ text: "The final line of a joke is the ______.", options: ["punchline", "setup", "humour", "comic"], answer: "punchline", level: "medium", explanation: "Punchline delivers the funny twist." });
+        add({ text: "If a performance is 'lively', it is:", options: ["Full of energy and excitement", "Boring", "Slow", "Quiet"], answer: "Full of energy and excitement", level: "easy", explanation: "Lively = dynamic." });
+        add({ text: "What does 'unconvincing acting' mean?", options: ["Not believable", "Very realistic", "Funny", "Dramatic"], answer: "Not believable", level: "medium", explanation: "Audience doesn't believe the character." });
+        add({ text: "An 'offensive' joke is one that:", options: ["Hurts or insults people", "Is very funny", "Is clever", "Is long"], answer: "Hurts or insults people", level: "easy", explanation: "Offensive causes anger/disrespect." });
+        add({ text: "The phrase 'be on the edge of your seat' means:", options: ["Very excited and tense", "Bored", "Sleepy", "Relaxed"], answer: "Very excited and tense", level: "medium", explanation: "Intensely engaged." });
+        add({ text: "A 'stand-up routine' is performed by:", options: ["A comedian on stage", "A musician", "An actor in a film", "A dancer"], answer: "A comedian on stage", level: "easy", explanation: "Stand-up comedy." });
+        add({ text: "What is a 'sub-plot'?", options: ["A secondary storyline", "The main story", "The ending", "The title"], answer: "A secondary storyline", level: "medium", explanation: "Runs alongside main plot." });
+        add({ text: "If a show is 'a must-watch', it means:", options: ["It is highly recommended", "It is boring", "It is cancelled", "It is old"], answer: "It is highly recommended", level: "easy", explanation: "You should definitely watch it." });
+
+        // 61-70: Prepositional phrases, binomials & negotiating expressions
+        add({ text: "The idiom 'under the impression' is followed by which preposition?", options: ["that", "of", "about", "for"], answer: "that", level: "medium", explanation: "Under the impression that..." });
+        add({ text: "Which phrase means 'very likely'?", options: ["In all likelihood", "By accident", "On purpose", "At first"], answer: "In all likelihood", level: "hard", explanation: "Expresses probability." });
+        add({ text: "'Gone are the days' means:", options: ["Something no longer happens", "The past was worse", "Future will be better", "Time travel"], answer: "Something no longer happens", level: "medium", explanation: "Expression about change." });
+        add({ text: "What does 'on the whole' mean?", options: ["Generally", "Specifically", "Partly", "Never"], answer: "Generally", level: "easy", explanation: "Overall consideration." });
+        add({ text: "In negotiation, 'I could go along with that' expresses:", options: ["Acceptance", "Refusal", "Anger", "Confusion"], answer: "Acceptance", level: "easy", explanation: "Agreeing to a suggestion." });
+        add({ text: "'Supposing we watched the traditional dance first?' is a way of:", options: ["Making a suggestion", "Rejecting", "Asking for clarification", "Concluding"], answer: "Making a suggestion", level: "medium", explanation: "Hypothetical suggestion." });
+        add({ text: "The phrase 'fair enough' in a discussion shows:", options: ["Acceptance of someone's point", "Strong disagreement", "Surprise", "Confusion"], answer: "Acceptance of someone's point", level: "easy", explanation: "You acknowledge a reasonable argument." });
+        add({ text: "What does 'resolve this' mean when negotiating?", options: ["Find a solution", "Start an argument", "Leave", "Forget"], answer: "Find a solution", level: "easy", explanation: "Resolve = settle." });
+        add({ text: "The binomial 'slowly but surely' means:", options: ["Gradual but certain progress", "Fast and careless", "Never", "Suddenly"], answer: "Gradual but certain progress", level: "medium", explanation: "Steady improvement." });
+        add({ text: "Which binomial means 'choose selectively'?", options: ["Pick and choose", "Give and take", "Safe and sound", "More or less"], answer: "Pick and choose", level: "easy", explanation: "Be selective." });
+
+        // 71-80: Artefacts & general culture (Petra, Costa Rica, Lewis chessmen)
+        add({ text: "The stone spheres of Costa Rica vary in size from a few centimetres to over ______ metres in diameter.", options: ["two", "one", "five", "ten"], answer: "two", level: "medium", explanation: "Some are over two metres wide." });
+        add({ text: "The Petra platform was discovered using:", options: ["Satellite imagery", "Drones", "Ground radar", "Local stories"], answer: "Satellite imagery", level: "easy", explanation: "Archaeologists used satellite photos." });
+        add({ text: "The bone flute found in the podcast had holes that ______ a right-handed musician.", options: ["would fit", "must fit", "can fit", "fits"], answer: "would fit", level: "medium", explanation: "Logical conclusion about design." });
+        add({ text: "The Lewis chess pieces are made of:", options: ["Ivory", "Bone", "Wood", "Stone"], answer: "Ivory", level: "easy", explanation: "Walrus ivory." });
+        add({ text: "What is special about the Costa Rican spheres?", options: ["Almost perfect spheres", "They are cubes", "They are made of gold", "They have writing"], answer: "Almost perfect spheres", level: "easy", explanation: "Mysterious stone balls." });
+        add({ text: "The word 'geometric' in embroidery refers to:", options: ["Shapes like squares and triangles", "Flowers", "Animals", "Letters"], answer: "Shapes like squares and triangles", level: "medium", explanation: "Regular lines and shapes." });
+        add({ text: "'Precious stones' include:", options: ["Diamonds, rubies", "Sand", "Plastic", "Wood"], answer: "Diamonds, rubies", level: "easy", explanation: "Valuable gems." });
+        add({ text: "Natural dyes come from:", options: ["Plants and minerals", "Chemicals", "Synthetic powders", "Oil"], answer: "Plants and minerals", level: "easy", explanation: "Traditional eco-friendly colouring." });
+        add({ text: "The thaob is traditionally ______ in colour, often black.", options: ["dark", "white", "red", "blue"], answer: "dark", level: "easy", explanation: "Silk and usually black." });
+        add({ text: "What does 'embroidery' mean?", options: ["Decorating fabric with thread", "Painting on canvas", "Sculpting stone", "Writing calligraphy"], answer: "Decorating fabric with thread", level: "easy", explanation: "Ornamental stitching." });
+
+        // 81-90: More grammar & vocabulary mixed difficulty
+        add({ text: "Rewrite with past modal: 'I'm sure she didn't steal the necklace.' → She ______ the necklace.", options: ["can't have stolen", "must have stolen", "might have stolen", "should have stolen"], answer: "can't have stolen", level: "medium", explanation: "Negative deduction." });
+        add({ text: "Which sentence correctly uses 'may have'?", options: ["They may have arrived late due to traffic.", "They may have arrives.", "They may have late.", "They may arrived."], answer: "They may have arrived late due to traffic.", level: "easy", explanation: "May have + past participle for possibility." });
+        add({ text: "Choose the correct easily confused word: 'The museum has a ______ collection of Roman coins.'", options: ["valuable", "invaluable", "worthless", "childish"], answer: "valuable", level: "medium", explanation: "Valuable = worth a lot." });
+        add({ text: "'Classical music' refers to:", options: ["Orchestral tradition from 1750-1820 approx.", "Pop music", "Jazz", "Rock"], answer: "Orchestral tradition from 1750-1820 approx.", level: "hard", explanation: "Specific historical period." });
+        add({ text: "The reduced clause 'Not wanting to miss the show, we left early' means:", options: ["Because we didn't want to miss the show, we left early.", "Although we wanted to miss, we left.", "After missing, we left.", "Before missing, we left."], answer: "Because we didn't want to miss the show, we left early.", level: "hard", explanation: "Negative participle reason." });
+        add({ text: "If a film has a 'twist', the audience is often ______.", options: ["surprised", "bored", "tired", "sleepy"], answer: "surprised", level: "easy", explanation: "Unexpected plot development." });
+        add({ text: "Which word describes a performance that is extremely bad?", options: ["Appalling", "Exceptional", "Lively", "Tasteful"], answer: "Appalling", level: "medium", explanation: "Appalling = shocking bad." });
+        add({ text: "'Comical' behaviour makes people ______.", options: ["laugh", "cry", "angry", "confused"], answer: "laugh", level: "easy", explanation: "Funny." });
+        add({ text: "The modal 'would have been' in 'She would have been only 20 when she made this' expresses:", options: ["Assumption about the past", "Regret", "Obligation", "Permission"], answer: "Assumption about the past", level: "hard", explanation: "Logical inference." });
+        add({ text: "The phrase 'break off' in the VR article meant:", options: ["Stop suddenly", "Break something", "Continue", "Start"], answer: "Stop suddenly", level: "medium", explanation: "You can break off the VR experience." });
+
+        // 91-100: Mixed final questions (fairness of spoilers, performance reviews)
+        add({ text: "According to Unit 10, what might be a positive effect of spoilers?", options: ["Increased attention to detail", "Less interest", "Anger", "Confusion"], answer: "Increased attention to detail", level: "medium", explanation: "Familiarity allows deeper focus." });
+        add({ text: "The word 'mesmerising' performance means:", options: ["Captivating", "Boring", "Short", "Loud"], answer: "Captivating", level: "easy", explanation: "Spellbinding." });
+        add({ text: "If you 'crack a few jokes', you:", options: ["Tell jokes", "Break something", "Write a script", "Perform a drama"], answer: "Tell jokes", level: "easy", explanation: "Crack jokes = tell jokes informally." });
+        add({ text: "What does 'childlike innocence' imply?", options: ["Positive purity", "Immature behavior", "Bad manners", "Laziness"], answer: "Positive purity", level: "medium", explanation: "Innocent charm." });
+        add({ text: "Past modal: 'I'm not sure, but the artist ______ used natural dyes.'", options: ["might have", "must have", "can't have", "should have"], answer: "might have", level: "easy", explanation: "Expresses possibility." });
+        add({ text: "The Lewis chess pieces are an example of medieval ______.", options: ["gaming artefacts", "furniture", "weapons", "clothing"], answer: "gaming artefacts", level: "easy", explanation: "Chess pieces from 12th century." });
+        add({ text: "Reduced clause: 'After she had finished the embroidery, she displayed it.' → '______ the embroidery, she displayed it.'", options: ["Having finished", "Finished", "Finishing", "Being finished"], answer: "Having finished", level: "hard", explanation: "Perfect participle for earlier completed action." });
+        add({ text: "The phrase 'deliver the punchline' is associated with:", options: ["Comedy", "Tragedy", "History", "Ballet"], answer: "Comedy", level: "easy", explanation: "The funny part of a joke." });
+        add({ text: "If you 'catch up on an episode', you:", options: ["Watch one you missed", "Skip it", "Record it", "Delete it"], answer: "Watch one you missed", level: "easy", explanation: "View episodes you haven't seen." });
+        add({ text: "Which value best represents the 'Culture Vulture' unit?", options: ["Appreciating heritage, arts, and critical viewing", "Only technology", "Fast food culture", "Ignoring traditions"], answer: "Appreciating heritage, arts, and critical viewing", level: "easy", explanation: "Focus on artefacts, spoilers, embroidery, performance." });
+
+        while(qs.length < 100) qs.push({ text: "Culture bonus: What is the main theme of Unit 10?", options: ["Ancient artefacts & performance", "Grammar only", "Shopping", "Sports"], answer: "Ancient artefacts & performance", level: "easy", explanation: "Culture vulture explores heritage and arts." });
+        return qs.slice(0,100);
+    })();
+
+    // App state
+    let activeQuestions = [...FULL_QUESTION_SET];
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let currentIndex = 0;
+    let instantEnabled = true;
+    let examStartTime = Date.now();
+
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const tabSettings = document.getElementById('tabSettings');
+    const qCountSelect = document.getElementById('questionCountSelect');
+    const difficultySelect = document.getElementById('difficultySelect');
+    const instantToggle = document.getElementById('instantAnswerToggle');
+
+    function filterQuestions() {
+        let diff = difficultySelect.value;
+        let filtered = [...FULL_QUESTION_SET];
+        if (diff === 'easy') filtered = filtered.filter(q => q.level === 'easy');
+        else if (diff === 'hard') filtered = filtered.filter(q => q.level === 'hard');
+        let maxCount = parseInt(qCountSelect.value, 10);
+        activeQuestions = filtered.slice(0, maxCount);
+        if (activeQuestions.length === 0) activeQuestions = filtered.slice(0,20);
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        currentIndex = 0;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+
+    function renderCurrentQuestion() {
+        if (!activeQuestions.length) return;
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        let html = `<div class="question-counter"><span>Question ${currentIndex+1} / ${activeQuestions.length}</span><span class="difficulty-badge"><i class="fas fa-chart-simple"></i> ${q.level.toUpperCase()}</span></div>`;
+        html += `<div class="question-text">${q.text}</div>`;
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if (selected === opt) cls += ' selected';
+            html += `<div class="${cls}" data-opt="${opt.replace(/"/g, '&quot;')}">${opt}</div>`;
+        });
+        html += `</div>`;
+        if (instantEnabled && selected) {
+            let isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct' : 'wrong'}"><strong>${isCorrect ? '✓ Correct' : '✗ Wrong'}</strong><br>✔ Correct answer: ${q.answer}<br><span style="font-size:0.85rem;">📘 ${q.explanation}</span></div>`;
+        } else if (selected && !instantEnabled) {
+            html += `<div class="answer-box"><i class="fas fa-info-circle"></i> Answer saved. Enable instant feedback to see explanation.</div>`;
+        }
+        html += `<div class="nav-buttons"><button class="nav-btn" id="prevBtn" ${currentIndex===0?'disabled':''}><i class="fas fa-arrow-left"></i> Previous</button><button class="nav-btn" id="nextBtn">Next <i class="fas fa-arrow-right"></i></button></div>`;
+        examPanelDiv.innerHTML = html;
+        attachOptionEvents();
+        document.getElementById('prevBtn')?.addEventListener('click', () => { if(currentIndex>0){currentIndex--; renderCurrentQuestion();}});
+        document.getElementById('nextBtn')?.addEventListener('click', () => { if(currentIndex<activeQuestions.length-1){currentIndex++; renderCurrentQuestion();}});
+    }
+
+    function attachOptionEvents() {
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.removeEventListener('click', handleOptionClick);
+            btn.addEventListener('click', handleOptionClick);
+        });
+    }
+    function handleOptionClick(e) {
+        const opt = e.currentTarget.dataset.opt;
+        userAnswers[currentIndex] = opt;
+        renderCurrentQuestion();
+        updateStatsDisplay();
+    }
+    function updateStatsDisplay() {
+        let totalAnswered = userAnswers.filter(a=>a!==null).length;
+        let correct = userAnswers.filter((ans,i)=> ans === activeQuestions[i]?.answer).length;
+        let wrong = totalAnswered - correct;
+        let percent = totalAnswered ? ((correct/totalAnswered)*100).toFixed(1) : 0;
+        let elapsed = Math.floor((Date.now() - examStartTime)/60000);
+        statsPanelDiv.innerHTML = `<div class="stats-card"><div class="stat-row"><span><i class="fas fa-check-circle"></i> Correct</span><span class="stat-value">${correct}</span></div><div class="stat-row"><span><i class="fas fa-times-circle"></i> Wrong</span><span class="stat-value">${wrong}</span></div><div class="stat-row"><span><i class="fas fa-percent"></i> Accuracy</span><span class="stat-value">${percent}%</span></div><div class="stat-row"><span><i class="fas fa-clock"></i> Time used</span><span class="stat-value">${elapsed} min</span></div></div><div class="social-links"><a href="#" class="social-link"><i class="fab fa-facebook"></i></a><a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a><a href="#" class="social-link"><i class="fab fa-telegram"></i></a></div><div class="footer-note">Culture Vulture · Jordanian heritage · Spoilers & performance</div>`;
+    }
+
+    function switchTab(tab) {
+        if(tab === 'exam') { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.add('active'); tabStats.classList.remove('active'); tabSettings.classList.remove('active'); renderCurrentQuestion(); }
+        else if(tab === 'stats') { examPanelDiv.style.display='none'; statsPanelDiv.style.display='block'; updateStatsDisplay(); tabExam.classList.remove('active'); tabStats.classList.add('active'); tabSettings.classList.remove('active'); }
+        else { examPanelDiv.style.display='block'; statsPanelDiv.style.display='none'; tabExam.classList.remove('active'); tabStats.classList.remove('active'); tabSettings.classList.add('active'); alert('Use dropdowns above to change number of questions, difficulty or instant answer.'); }
+    }
+
+    instantToggle.addEventListener('change', e=>{ instantEnabled=e.target.checked; renderCurrentQuestion(); });
+    qCountSelect.addEventListener('change', ()=>{ filterQuestions(); });
+    difficultySelect.addEventListener('change', ()=>{ filterQuestions(); });
+    tabExam.addEventListener('click',()=>switchTab('exam'));
+    tabStats.addEventListener('click',()=>switchTab('stats'));
+    tabSettings.addEventListener('click',()=>switchTab('settings'));
+    
+    filterQuestions();
+    updateStatsDisplay();
+</script>
+</body>
+</html>
